@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Full Stack To-Do Application – Fakeha Amreen</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Full Stack To-Do Application</h1>
+  <p>Created by <strong>Fakeha Amreen</strong></p>
+  <p>React Frontend + REST API Backend + Authentication + CRUD + Routing</p>
+</header>
+
+<section>
+  <h2>📌 Overview</h2>
+  <p>
+    This project is a full-stack To-Do application built using a React frontend 
+    connected to a Node.js/Express backend API (Week 2 API).  
+    It supports user authentication, protected routes, and full CRUD operations on tasks.
+  </p>
+</section>
+
+<section>
+  <h2>🗂 Technologies Used</h2>
+  <ul>
+    <li>React.js (Frontend)</li>
+    <li>React Router (Page Routing)</li>
+    <li>Axios (API Calls)</li>
+    <li>Node.js + Express (Backend)</li>
+    <li>MongoDB + Mongoose (Database)</li>
+    <li>JWT Authentication</li>
+  </ul>
+</section>
+
+<section>
+  <h2>🧩 Backend API Structure</h2>
+  <pre>
+Base URL: http://localhost:5000/api
+
+Authentication:
+POST /auth/register
+POST /auth/login
+
+Tasks:
+GET /tasks
+POST /tasks
+PUT /tasks/:id
+DELETE /tasks/:id
+  </pre>
+</section>
+
+<section>
+  <h2>🔐 Authentication Flow (JWT)</h2>
+  <ul>
+    <li>User registers with name, email, password</li>
+    <li>Password hashed using bcrypt</li>
+    <li>JWT token generated at login</li>
+    <li>React stores token in localStorage</li>
+    <li>Every API request sends token in Authorization header</li>
+  </ul>
+
+<pre>
+Authorization: Bearer &lt;token_here&gt;
+</pre>
+</section>
+
+<section>
+  <h2>🖥 React Project Structure</h2>
+  <pre>
+src/
+│── App.js
+│── index.js
+│── api/
+│     └── axios.js
+│── pages/
+│     ├── Login.jsx
+│     ├── Register.jsx
+│     ├── Dashboard.jsx
+│── components/
+│     ├── TodoList.jsx
+│     ├── TodoItem.jsx
+│     ├── Navbar.jsx
+│── context/
+│     └── AuthContext.jsx
+  </pre>
+</section>
+
+<section>
+  <h2>🚀 API Integration Using Axios</h2>
+  <pre>
+import axios from "axios";
+
+export const api = axios.create({
+  baseURL: "http://localhost:5000/api"
+});
+
+api.defaults.headers.common["Authorization"] =
+  "Bearer " + localStorage.getItem("token");
+  </pre>
+</section>
+
+<section>
+  <h2>📝 CRUD Operations</h2>
+
+  <h3>📌 1. Get All Tasks</h3>
+  <pre>
+GET /tasks
+  </pre>
+
+  <h3>📌 2. Add New Task</h3>
+  <pre>
+POST /tasks
+{
+  "title": "Study MERN",
+  "description": "Complete Full Stack Assignment"
+}
+  </pre>
+
+  <h3>📌 3. Update Task</h3>
+  <pre>
+PUT /tasks/:id
+{
+  "title": "Updated Task",
+  "completed": true
+}
+  </pre>
+
+  <h3>📌 4. Delete Task</h3>
+  <pre>
+DELETE /tasks/:id
+  </pre>
+</section>
+
+<section>
+  <h2>🛣 React Routing</h2>
+  <pre>
+&lt;BrowserRouter&gt;
+  &lt;Routes&gt;
+    &lt;Route path="/" element={&lt;Login /&gt;} /&gt;
+    &lt;Route path="/register" element={&lt;Register /&gt;} /&gt;
+    &lt;Route path="/dashboard" element={&lt;ProtectedRoute&gt;&lt;Dashboard /&gt;&lt;/ProtectedRoute&gt;} /&gt;
+  &lt;/Routes&gt;
+&lt;/BrowserRouter&gt;
+  </pre>
+</section>
+
+<section>
+  <h2>🧪 Testing</h2>
+  <ul>
+    <li>Backend tested with Postman</li>
+    <li>Frontend tested in browser</li>
+    <li>JWT stored securely in LocalStorage</li>
+    <li>Private routes locked unless user is logged in</li>
+  </ul>
+</section>
+
+<footer>
+  <p>© 2025 Fakeha Amreen | Full Stack To-Do Application Documentation</p>
+</footer>
+
+</body>
+</html>
